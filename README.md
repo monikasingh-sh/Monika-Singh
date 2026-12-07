@@ -29,7 +29,7 @@ Other commands:
 | File | Where | Notes |
 | :--- | :---- | :---- |
 | Resume | `public/Monika_Singh_Resume.pdf` | The "Download resume" buttons appear automatically once this file exists (checked at build time), so the live site never links to a missing file. |
-| Headshot | `public/images/monika.jpg` | ✅ Added: 640×800 (4:5) on the brand gradient background. To replace it, use a 4:5 portrait at least 640×800. Without it the site shows an "MS" monogram. The photo is picked up at **build time**, so restart `npm run dev` after changing it. |
+| Headshot | `public/images/monika.jpg` | ✅ Added: 640×800 (4:5), white background replaced with the brand gradient. To replace it, use a 4:5 portrait at least 640×800. Without it the site shows an "MS" monogram. The photo is picked up at **build time**, so restart `npm run dev` after changing it. |
 
 ## Editing content
 
