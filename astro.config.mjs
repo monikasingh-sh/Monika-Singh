@@ -4,7 +4,7 @@ import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 
 // Change this to your real domain once the site is live (Spacefast, Vercel or a custom domain).
-export const SITE_URL = 'https://monika-singh.vercel.app';
+export const SITE_URL = 'https://fractal-lake.space.fast';
 
 // https://astro.build/config
 export default defineConfig({

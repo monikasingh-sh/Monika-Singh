@@ -111,7 +111,7 @@ The site is fully static, so it needs no Vercel adapter. `vercel.json` already s
 1. Push this repository to GitHub.
 2. In Vercel: **Add New → Project**, import the repository. It detects Astro automatically. Keep the defaults (build command `npm run build`, output directory `dist`).
 3. Click **Deploy**.
-4. **Set your real domain.** The canonical URLs, sitemap and Open Graph tags use `SITE_URL` in `astro.config.mjs`, which is currently `https://monika-singh.vercel.app`. When you know your final URL (a custom domain or the `*.vercel.app` URL Vercel gives you), update it in two places and push:
+4. **Set your real domain.** The canonical URLs, sitemap and Open Graph tags use `SITE_URL` in `astro.config.mjs`, which is currently `https://fractal-lake.space.fast` (the Spacefast URL). When you know your final URL (a custom domain or the `*.vercel.app` URL Vercel gives you), update it in two places and push:
    - `SITE_URL` in `astro.config.mjs`
    - the `Sitemap:` line in `public/robots.txt`
 

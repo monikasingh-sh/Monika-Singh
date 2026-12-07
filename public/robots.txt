@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://monika-singh.vercel.app/sitemap-index.xml
+Sitemap: https://fractal-lake.space.fast/sitemap-index.xml
