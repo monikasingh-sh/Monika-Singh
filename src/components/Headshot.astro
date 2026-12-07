@@ -1,7 +1,7 @@
 ---
 /**
- * Headshot with a graceful placeholder. Drop a photo at public/images/monika.jpg
- * (portrait, at least 800×1000) and it appears automatically.
+ * Headshot with a colorful monogram fallback. Drop a photo at public/images/monika.jpg
+ * (portrait, at least 800×1000) and it appears automatically at build time.
  */
 import { site } from '../data/site';
 import { publicFileExists } from '../lib/assets';
@@ -14,29 +14,35 @@ const { class: className } = Astro.props;
 const hasPhoto = publicFileExists(site.headshot);
 ---
 
-<div
-  class:list={[
-    'relative aspect-[4/5] overflow-hidden rounded-3xl border border-line bg-accent-soft',
-    className,
-  ]}
->
-  {
-    hasPhoto ? (
-      <img
-        src={site.headshot}
-        alt={`Portrait of ${site.name}`}
-        width="800"
-        height="1000"
-        class="size-full object-cover"
-        loading="eager"
-        fetchpriority="high"
-        decoding="async"
-      />
-    ) : (
-      <div class="flex size-full flex-col items-center justify-center gap-3 text-accent" role="img" aria-label={`${site.name} (photo coming soon)`}>
-        <span class="font-serif text-7xl font-semibold" aria-hidden="true">MS</span>
-        <span class="text-xs font-semibold tracking-[0.14em] text-muted uppercase" aria-hidden="true">Photo coming soon</span>
-      </div>
-    )
-  }
+<div class:list={['relative', className]}>
+  <!-- Gradient frame -->
+  <div class="absolute -inset-3 rotate-3 rounded-[2rem] bg-linear-135 from-accent via-indigo to-violet opacity-25 blur-xl" aria-hidden="true"></div>
+  <div class="relative aspect-[4/5] overflow-hidden rounded-[1.75rem] bg-linear-135 from-teal-500 via-indigo-500 to-violet-500 p-[3px] shadow-2xl shadow-indigo/20">
+    {
+      hasPhoto ? (
+        <img
+          src={site.headshot}
+          alt={`Portrait of ${site.name}`}
+          width="800"
+          height="1000"
+          class="size-full rounded-[calc(1.75rem-3px)] object-cover"
+          loading="eager"
+          fetchpriority="high"
+          decoding="async"
+        />
+      ) : (
+        <div
+          class="relative flex size-full items-center justify-center overflow-hidden rounded-[calc(1.75rem-3px)] bg-linear-135 from-teal-600 via-indigo-600 to-violet-600"
+          role="img"
+          aria-label={`${site.name} monogram`}
+        >
+          <span class="absolute -top-16 -left-16 size-56 rounded-full bg-white/15 blur-2xl" aria-hidden="true" />
+          <span class="absolute -right-20 -bottom-20 size-64 rounded-full bg-black/10 blur-2xl" aria-hidden="true" />
+          <span class="relative font-serif text-8xl font-semibold tracking-tight text-white drop-shadow-sm" aria-hidden="true">
+            MS
+          </span>
+        </div>
+      )
+    }
+  </div>
 </div>

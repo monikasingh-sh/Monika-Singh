@@ -2,23 +2,28 @@
 import type { CollectionEntry } from 'astro:content';
 import { formatMonth, isoMonth } from '../lib/format';
 
+import { tones, type Tone } from '../lib/tones';
+
 interface Props {
   job: CollectionEntry<'experience'>;
   current?: boolean;
+  tone?: Tone;
 }
 
-const { job, current = false } = Astro.props;
+const { job, current = false, tone = 'teal' } = Astro.props;
+const t = tones[tone];
 const { role, company, location, remote, start, end, highlights } = job.data;
 ---
 
 <li class="relative pb-12 pl-10 last:pb-0 md:pl-0" data-reveal>
   <!-- Dot on the rail -->
   <span
-    class:list={[
-      'absolute top-1.5 left-0 size-4 rounded-full border-[3px] md:left-[calc(12rem+2rem)] md:-translate-x-1/2',
-      current ? 'border-accent bg-accent' : 'border-accent bg-bg',
-    ]}
-    aria-hidden="true"></span>
+    class="absolute top-1 left-0 flex size-5 items-center justify-center rounded-full bg-bg md:left-[calc(12rem+2rem)] md:-translate-x-1/2"
+    aria-hidden="true"
+  >
+    {current && <span class:list={['animate-ping-soft absolute inset-0 rounded-full opacity-50', t.dot]} />}
+    <span class:list={['relative size-3.5 rounded-full ring-4 ring-bg', t.dot]} />
+  </span>
 
   <div class="md:grid md:grid-cols-[12rem_1fr] md:gap-16">
     <p class="text-sm font-medium text-muted md:pt-0.5 md:text-right">
@@ -27,17 +32,19 @@ const { role, company, location, remote, start, end, highlights } = job.data;
       {end === 'present' ? 'Present' : <time datetime={isoMonth(end)}>{formatMonth(end)}</time>}
     </p>
 
-    <div class="mt-1 md:mt-0">
+    <div class:list={['mt-1 rounded-2xl border border-line bg-surface p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl md:mt-0 md:p-7', t.border, t.glow]}>
+      {current && <p class:list={['mb-3 inline-flex rounded-full px-2.5 py-1 text-xs font-semibold', t.soft, t.text]}>Current role</p>}
       <h2 class="text-xl font-semibold md:text-2xl">{role}</h2>
       <p class="mt-1 text-base text-muted">
-        <span class="font-medium text-ink">{company}</span>
+        <span class:list={['font-semibold', t.text]}>{company}</span>
         <span aria-hidden="true"> · </span>
         {location}{remote && ' (remote)'}
       </p>
       <ul class="mt-4 space-y-2.5">
         {
           highlights.map((point) => (
-            <li class="relative pl-5 leading-relaxed text-ink before:absolute before:top-[0.7em] before:left-0 before:size-1.5 before:rounded-full before:bg-accent">
+            <li class="relative pl-5 leading-relaxed text-ink">
+              <span class:list={['absolute top-[0.7em] left-0 size-1.5 rounded-full', t.dot]} aria-hidden="true" />
               {point}
             </li>
           ))

@@ -11,11 +11,11 @@ const isActive = (href: string) => {
 };
 ---
 
-<header class="sticky top-0 z-40 border-b border-line/70 bg-bg/85 backdrop-blur-md">
+<header class="header-scroll sticky top-0 z-40 border-b border-line/70 bg-bg/75 backdrop-blur-xl backdrop-saturate-150">
   <div class="container-page flex h-16 items-center justify-between gap-4">
     <a href="/" class="group flex items-center gap-2.5">
       <span
-        class="flex size-9 items-center justify-center rounded-lg bg-accent font-serif text-sm font-semibold text-on-accent"
+        class="flex size-9 items-center justify-center rounded-xl bg-linear-135 from-accent via-indigo to-violet font-serif text-sm font-semibold text-on-accent shadow-md shadow-indigo/20 transition-transform duration-300 group-hover:rotate-6"
         aria-hidden="true">MS</span
       >
       <span class="font-serif text-lg font-semibold tracking-tight whitespace-nowrap group-hover:text-accent">{site.name}</span>
@@ -30,8 +30,8 @@ const isActive = (href: string) => {
                 href={link.href}
                 aria-current={isActive(link.href) ? 'page' : undefined}
                 class:list={[
-                  'rounded-full px-3.5 py-2 text-sm font-medium transition-colors hover:text-accent',
-                  isActive(link.href) ? 'text-accent' : 'text-muted',
+                  'relative rounded-full px-3.5 py-2 text-sm font-medium transition-colors hover:bg-subtle hover:text-ink',
+                  isActive(link.href) ? 'bg-accent/10 text-accent hover:bg-accent/10 hover:text-accent' : 'text-muted',
                 ]}
               >
                 {link.label}

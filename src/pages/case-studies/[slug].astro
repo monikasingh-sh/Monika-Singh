@@ -6,6 +6,7 @@ import MetricCard from '../../components/MetricCard.astro';
 import ContactCTA from '../../components/ContactCTA.astro';
 import ArrowIcon from '../../components/ArrowIcon.astro';
 import { getCaseStudies } from '../../lib/content';
+import { toneAt } from '../../lib/tones';
 
 export const getStaticPaths = (async () => {
   const studies = await getCaseStudies();
@@ -42,8 +43,8 @@ const { Content } = await render(study);
       {
         metrics.length > 0 && (
           <dl class="mt-12 grid grid-cols-2 gap-8 rounded-2xl border border-line bg-surface p-8 md:grid-cols-3 md:p-10">
-            {metrics.map((m) => (
-              <MetricCard value={m.value} label={m.label} />
+            {metrics.map((m, i) => (
+              <MetricCard value={m.value} label={m.label} tone={toneAt(i)} />
             ))}
           </dl>
         )

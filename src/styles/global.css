@@ -31,6 +31,12 @@
   --c-accent-hover: #115e59;
   --c-accent-soft: #f0fdfa;
   --c-on-accent: #ffffff;
+  /* Supporting colors: used for tints, icons, numbers and gradients. All pass 4.5:1 on surface. */
+  --c-indigo: #4f46e5;
+  --c-violet: #7c3aed;
+  --c-amber: #b45309;
+  --c-rose: #be123c;
+  --c-sky: #0369a1;
   color-scheme: light;
 }
 
@@ -45,6 +51,11 @@
   --c-accent-hover: #99f6e4;
   --c-accent-soft: #10302d;
   --c-on-accent: #042f2e;
+  --c-indigo: #a5b4fc;
+  --c-violet: #c4b5fd;
+  --c-amber: #fcd34d;
+  --c-rose: #fda4af;
+  --c-sky: #7dd3fc;
   color-scheme: dark;
 }
 
@@ -59,6 +70,11 @@
   --color-accent-hover: var(--c-accent-hover);
   --color-accent-soft: var(--c-accent-soft);
   --color-on-accent: var(--c-on-accent);
+  --color-indigo: var(--c-indigo);
+  --color-violet: var(--c-violet);
+  --color-amber: var(--c-amber);
+  --color-rose: var(--c-rose);
+  --color-sky: var(--c-sky);
 }
 
 @theme {
@@ -113,18 +129,89 @@
   color: var(--c-accent);
 }
 
-/* Reveal on scroll: only hides content once JS has confirmed it can reveal it. */
+@utility text-gradient {
+  background-image: linear-gradient(100deg, var(--c-accent) 0%, var(--c-indigo) 55%, var(--c-violet) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ---------- Scroll effects ---------- */
+
+/* Reveal on scroll: content is only hidden once JS has confirmed it can reveal it.
+   Variants: data-reveal (up), ="left", ="right", ="scale". Stagger with style="--reveal-delay: 120ms". */
 .js [data-reveal] {
   opacity: 0;
-  transform: translateY(16px);
-  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+  transform: translateY(28px);
+  transition:
+    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
 }
+.js [data-reveal='left'] { transform: translateX(-36px); }
+.js [data-reveal='right'] { transform: translateX(36px); }
+.js [data-reveal='scale'] { transform: scale(0.94); }
 .js [data-reveal].is-visible {
   opacity: 1;
   transform: none;
 }
+
+/* Reading-progress bar and header shadow, driven by CSS scroll timelines (no JS; skipped where unsupported). */
+.scroll-progress { display: none; }
+@supports (animation-timeline: scroll()) {
+  .scroll-progress {
+    display: block;
+    position: fixed;
+    inset: 0 0 auto 0;
+    z-index: 60;
+    height: 3px;
+    transform-origin: 0 50%;
+    background: linear-gradient(90deg, var(--c-accent), var(--c-indigo), var(--c-violet), var(--c-rose));
+    animation: progress-grow linear both;
+    animation-timeline: scroll(root);
+  }
+  .header-scroll {
+    animation: header-raise linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 140px;
+  }
+  /* Slow parallax drift for decorative background shapes. */
+  .parallax-slow {
+    animation: drift-slow linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 100vh;
+  }
+  .parallax-fast {
+    animation: drift-fast linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 100vh;
+  }
+  /* Timeline rail fills with color as you scroll past it. */
+  .rail-fill {
+    transform-origin: top;
+    animation: progress-grow-y linear both;
+    animation-timeline: view();
+    animation-range: cover 10% cover 70%;
+  }
+}
+@keyframes progress-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes progress-grow-y { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes header-raise {
+  to { box-shadow: 0 10px 30px -12px rgb(0 0 0 / 0.18); border-color: transparent; }
+}
+@keyframes drift-slow { to { transform: translate3d(0, 120px, 0) rotate(8deg); } }
+@keyframes drift-fast { to { transform: translate3d(0, -160px, 0) rotate(-10deg); } }
+
+/* Ambient float + pulse for small decorative details. */
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+@keyframes ping { 75%, 100% { transform: scale(2.2); opacity: 0; } }
+.animate-float { animation: float 6s ease-in-out infinite; }
+.animate-ping-soft { animation: ping 1.8s cubic-bezier(0, 0, 0.2, 1) infinite; }
+
 @media (prefers-reduced-motion: reduce) {
   .js [data-reveal] { opacity: 1; transform: none; transition: none; }
+  .scroll-progress, .parallax-slow, .parallax-fast, .animate-float, .animate-ping-soft { animation: none !important; }
+  .scroll-progress { display: none; }
+  .rail-fill { animation: none !important; transform: none; }
 }
 
 /* Long-form Markdown (case studies) */
@@ -136,11 +223,11 @@
 .prose-body h2::before {
   content: '';
   display: block;
-  width: 2.5rem;
-  height: 3px;
+  width: 3rem;
+  height: 4px;
   margin-bottom: 1rem;
-  background: var(--c-accent);
-  border-radius: 2px;
+  background: linear-gradient(90deg, var(--c-accent), var(--c-indigo), var(--c-violet));
+  border-radius: 4px;
 }
 .prose-body ul { @apply list-disc space-y-2 pl-6; }
 .prose-body li::marker { color: var(--c-accent); }

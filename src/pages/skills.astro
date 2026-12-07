@@ -4,6 +4,7 @@ import SectionHeading from '../components/SectionHeading.astro';
 import SkillGroup from '../components/SkillGroup.astro';
 import ContactCTA from '../components/ContactCTA.astro';
 import { skillGroups } from '../data/skills';
+import { toneAt } from '../lib/tones';
 import { certifications, education } from '../data/credentials';
 
 const earned = certifications.filter((c) => c.status === 'earned');
@@ -22,7 +23,7 @@ const planned = certifications.filter((c) => c.status === 'planned');
       intro="Frameworks, practices and tools I use every day to keep programs predictable and stakeholders aligned."
     />
     <div class="mt-14 grid gap-6 lg:grid-cols-2">
-      {skillGroups.map((g) => <SkillGroup title={g.title} skills={g.skills} />)}
+      {skillGroups.map((g, i) => <SkillGroup title={g.title} skills={g.skills} tone={toneAt(i)} delay={(i % 2) * 100} />)}
     </div>
   </section>
 
@@ -38,7 +39,7 @@ const planned = certifications.filter((c) => c.status === 'planned');
               <li class="rounded-2xl border border-line bg-surface p-6">
                 <div class="flex flex-wrap items-start justify-between gap-3">
                   <p class="font-serif text-lg font-semibold">{c.name}</p>
-                  <span class="rounded-full bg-accent-soft px-3 py-1 text-xs font-semibold text-accent">Earned</span>
+                  <span class="rounded-full bg-linear-to-r from-accent to-indigo px-3 py-1 text-xs font-semibold text-on-accent">Earned</span>
                 </div>
                 <p class="mt-1 text-sm text-muted">
                   {c.issuer} · {c.detail}

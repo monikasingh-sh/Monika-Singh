@@ -7,6 +7,7 @@ import Button from '../components/Button.astro';
 import { site } from '../data/site';
 import { hasResume } from '../lib/assets';
 import { getExperience } from '../lib/content';
+import { toneAt } from '../lib/tones';
 
 const jobs = await getExperience();
 ---
@@ -28,9 +29,11 @@ const jobs = await getExperience();
 
     <div class="relative mt-16">
       <!-- Vertical rail -->
-      <span class="absolute top-2 bottom-2 left-[7px] w-px bg-line md:left-[calc(12rem+2rem)]" aria-hidden="true"></span>
+      <span class="absolute top-2 bottom-2 left-[9px] w-0.5 rounded-full bg-line md:left-[calc(12rem+2rem)] md:-translate-x-1/2" aria-hidden="true">
+        <span class="rail-fill absolute inset-0 rounded-full bg-linear-to-b from-accent via-indigo to-violet"></span>
+      </span>
       <ol class="relative">
-        {jobs.map((job) => <TimelineItem job={job} current={job.data.end === 'present'} />)}
+        {jobs.map((job, i) => <TimelineItem job={job} current={job.data.end === 'present'} tone={toneAt(i)} />)}
       </ol>
     </div>
   </section>

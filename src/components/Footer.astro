@@ -5,7 +5,8 @@ import { hasResume } from '../lib/assets';
 const year = new Date().getFullYear();
 ---
 
-<footer class="mt-24 border-t border-line bg-surface">
+<footer class="relative mt-24 bg-surface">
+  <div class="h-1 bg-linear-to-r from-accent via-indigo to-violet" aria-hidden="true"></div>
   <div class="container-page grid gap-10 py-12 md:grid-cols-[2fr_1fr_1fr]">
     <div>
       <p class="font-serif text-xl font-semibold">{site.name}</p>

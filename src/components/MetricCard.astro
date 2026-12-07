@@ -1,21 +1,67 @@
 ---
+import { tones, type Tone } from '../lib/tones';
+
 interface Props {
   value: string;
   label: string;
   size?: 'lg' | 'md';
+  tone?: Tone;
+  /** Render as a tinted card (home impact strip) or bare (inside another panel). */
+  card?: boolean;
+  class?: string;
+  delay?: number;
+  /** Solid gradient feature card with white text. */
+  highlight?: boolean;
 }
 
-const { value, label, size = 'lg' } = Astro.props;
+const { value, label, size = 'lg', tone = 'teal', card = false, class: className, delay = 0, highlight = false } = Astro.props;
+const t = tones[tone];
+
+// Split "$500K+" into prefix "$", number 500, suffix "K+" so it can count up.
+// Values with more than one number (e.g. "10–20") are shown as-is.
+const match = value.match(/^(\D*)(\d+)(\D*)$/);
 ---
 
-<div class="flex flex-col gap-2">
-  <dt class="order-2 text-xs font-semibold tracking-[0.12em] text-muted uppercase">{label}</dt>
+<div
+  class:list={[
+    'group relative flex flex-col gap-3 overflow-hidden',
+    card &&
+      'rounded-2xl border border-line bg-surface p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl md:p-7',
+    card && !highlight && t.border,
+    card && !highlight && t.glow,
+    highlight && 'border-transparent! bg-linear-135 from-teal-700 via-indigo-700 to-violet-700 text-white shadow-indigo-900/20',
+    className,
+  ]}
+  data-reveal={card ? 'scale' : undefined}
+  style={card ? `--reveal-delay: ${delay}ms` : undefined}
+>
+  {
+    card && (
+      <span
+        class:list={['pointer-events-none absolute -top-10 -right-10 size-32 rounded-full opacity-70 blur-2xl transition-opacity duration-500 group-hover:opacity-100', highlight ? 'size-48 bg-white/20' : t.soft]}
+        aria-hidden="true"
+      />
+    )
+  }
+  <dt class:list={['relative order-2 text-xs font-semibold tracking-[0.12em] uppercase', highlight ? 'text-white/85' : 'text-muted']}>{label}</dt>
   <dd
     class:list={[
-      'order-1 font-serif leading-none font-semibold tracking-tight text-accent tabular-nums',
-      size === 'lg' ? 'text-[clamp(2.5rem,5vw,3.5rem)]' : 'text-4xl',
+      'relative order-1 font-serif leading-none font-semibold tracking-tight tabular-nums',
+      highlight ? 'text-[clamp(3.5rem,8vw,5.5rem)] text-white' : t.text,
+      !highlight && (size === 'lg' ? 'text-[clamp(2.5rem,5vw,3.5rem)]' : 'text-4xl'),
     ]}
   >
-    {value}
+    {
+      match ? (
+        <>
+          <span class="sr-only">{value}</span>
+          <span aria-hidden="true" data-count={match[2]} data-prefix={match[1]} data-suffix={match[3]}>
+            {value}
+          </span>
+        </>
+      ) : (
+        value
+      )
+    }
   </dd>
 </div>

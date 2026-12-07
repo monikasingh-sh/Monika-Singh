@@ -31,7 +31,8 @@ const props = Astro.props;
       })();
     </script>
   </head>
-  <body class="flex min-h-screen flex-col">
+  <body class="flex min-h-screen flex-col overflow-x-clip">
+    <div class="scroll-progress" aria-hidden="true"></div>
     <a
       href="#main"
       class="sr-only z-50 rounded-md bg-accent px-4 py-2 font-medium text-on-accent focus:not-sr-only focus:fixed focus:top-4 focus:left-4"
@@ -44,24 +45,44 @@ const props = Astro.props;
     <Footer />
 
     <script>
-      // Fade/slide elements in as they scroll into view.
-      const items = document.querySelectorAll<HTMLElement>('[data-reveal]');
+      // Scroll-reveal observer: fades/slides [data-reveal] elements in and counts
+      // [data-count] numbers up from zero the first time they come into view.
       const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const items = document.querySelectorAll<HTMLElement>('[data-reveal]');
+      const counters = document.querySelectorAll<HTMLElement>('[data-count]');
+
+      const countUp = (el: HTMLElement) => {
+        const target = Number(el.dataset.count);
+        const prefix = el.dataset.prefix ?? '';
+        const suffix = el.dataset.suffix ?? '';
+        const start = performance.now();
+        const duration = 1400;
+        const tick = (now: number) => {
+          const t = Math.min((now - start) / duration, 1);
+          const eased = 1 - Math.pow(1 - t, 3);
+          el.textContent = `${prefix}${Math.round(target * eased)}${suffix}`;
+          if (t < 1) requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      };
+
       if (reduce || !('IntersectionObserver' in window)) {
         items.forEach((el) => el.classList.add('is-visible'));
       } else {
         const io = new IntersectionObserver(
           (entries) => {
             for (const entry of entries) {
-              if (entry.isIntersecting) {
-                entry.target.classList.add('is-visible');
-                io.unobserve(entry.target);
-              }
+              if (!entry.isIntersecting) continue;
+              const el = entry.target as HTMLElement;
+              if (el.dataset.count !== undefined) countUp(el);
+              else el.classList.add('is-visible');
+              io.unobserve(el);
             }
           },
           { rootMargin: '0px 0px -8% 0px', threshold: 0.08 },
         );
         items.forEach((el) => io.observe(el));
+        counters.forEach((el) => io.observe(el));
       }
     </script>
   </body>

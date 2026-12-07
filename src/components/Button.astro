@@ -13,14 +13,15 @@ interface Props extends HTMLAttributes<'a'> {
 const { href, variant = 'primary', size = 'md', class: className, ...rest } = Astro.props;
 
 const base =
-  'inline-flex items-center justify-center gap-2 rounded-full font-medium whitespace-nowrap transition-colors duration-200';
+  'inline-flex items-center justify-center gap-2 rounded-full font-medium whitespace-nowrap transition-all duration-300';
 const sizes: Record<Size, string> = {
   md: 'px-5 py-2.5 text-sm',
   lg: 'px-7 py-3.5 text-base',
 };
 const variants: Record<Variant, string> = {
-  primary: 'bg-accent text-on-accent hover:bg-accent-hover shadow-sm',
-  secondary: 'border border-line bg-surface text-ink hover:border-accent hover:text-accent',
+  primary:
+    'bg-linear-to-r from-accent via-indigo to-violet bg-size-[200%_100%] bg-left text-on-accent shadow-lg shadow-indigo/20 hover:bg-right hover:shadow-xl hover:shadow-violet/25 hover:-translate-y-0.5',
+  secondary: 'border border-line bg-surface text-ink hover:border-accent hover:text-accent hover:-translate-y-0.5',
   ghost: 'text-accent hover:text-accent-hover underline-offset-4 hover:underline px-0!',
 };
 ---

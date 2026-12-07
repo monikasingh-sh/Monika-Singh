@@ -10,24 +10,56 @@ import ArrowIcon from '../components/ArrowIcon.astro';
 import { site, mailto, impactMetrics, services } from '../data/site';
 import { getCaseStudies } from '../lib/content';
 import { hasResume } from '../lib/assets';
+import { tones, toneAt, type Tone } from '../lib/tones';
+
+const serviceTones: Tone[] = ['teal', 'indigo', 'amber', 'violet'];
+const icon = (d: string) =>
+  `<svg class="size-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+const serviceIcons = [
+  // Agile delivery: cycle
+  icon('<path d="M21 12a9 9 0 0 1-15.5 6.2M3 12a9 9 0 0 1 15.5-6.2"/><path d="M18.5 2v4h-4M5.5 22v-4h4"/>'),
+  // Stakeholders: people
+  icon('<circle cx="9" cy="8" r="3.2"/><path d="M3 20a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.5"/><path d="M15.5 14.2A5 5 0 0 1 21 19"/>'),
+  // Process: checklist
+  icon('<rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="m8 9 1.5 1.5L12 8M8 15l1.5 1.5L12 14M14.5 9.5H16M14.5 15.5H16"/>'),
+  // AI: sparkles
+  icon('<path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><path d="M12 8.5 13.2 11 15.5 12 13.2 13 12 15.5 10.8 13 8.5 12 10.8 11Z"/><path d="m5.6 5.6 1.4 1.4M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4"/>'),
+];
 
 const featured = (await getCaseStudies()).filter((s) => s.data.featured).slice(0, 3);
 ---
 
 <BaseLayout type="profile">
   <!-- Hero -->
-  <section aria-labelledby="hero-title" class="container-page pt-14 pb-16 md:pt-24 md:pb-24">
-    <div class="grid items-center gap-12 lg:grid-cols-[1.4fr_1fr] lg:gap-16">
+  <section aria-labelledby="hero-title" class="relative isolate">
+    <!-- Decorative gradient backdrop with gentle parallax -->
+    <div class="pointer-events-none absolute inset-0 -z-10 overflow-hidden" aria-hidden="true">
+      <div class="parallax-slow absolute -top-40 -left-32 size-[32rem] rounded-full bg-accent/20 blur-3xl dark:bg-accent/10"></div>
+      <div class="parallax-fast absolute top-10 right-[-10rem] size-[30rem] rounded-full bg-violet/20 blur-3xl dark:bg-violet/15"></div>
+      <div class="parallax-slow absolute bottom-[-12rem] left-1/3 size-[26rem] rounded-full bg-indigo/15 blur-3xl"></div>
+      <div
+        class="absolute inset-0 opacity-[0.35] [background-image:radial-gradient(var(--c-border)_1px,transparent_1px)] [background-size:22px_22px] [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_75%)]"
+      >
+      </div>
+    </div>
+
+    <div class="container-page grid items-center gap-12 pt-14 pb-20 md:pt-24 md:pb-28 lg:grid-cols-[1.4fr_1fr] lg:gap-16">
       <div>
-        <p class="eyebrow">{site.location} · {site.availability}</p>
-        <h1 id="hero-title" class="mt-4 text-5xl leading-[1.05] font-semibold md:text-6xl lg:text-7xl">
-          {site.name}
+        <p class="inline-flex items-center gap-2.5 rounded-full border border-accent/30 bg-surface/70 px-3.5 py-1.5 text-sm font-medium text-ink shadow-sm backdrop-blur" data-reveal>
+          <span class="relative flex size-2.5" aria-hidden="true">
+            <span class="animate-ping-soft absolute inline-flex size-full rounded-full bg-accent opacity-60"></span>
+            <span class="relative inline-flex size-2.5 rounded-full bg-accent"></span>
+          </span>
+          {site.location} · {site.availability}
+        </p>
+        <h1 id="hero-title" class="mt-6 text-5xl leading-[1.02] font-semibold md:text-6xl lg:text-7xl" data-reveal style="--reveal-delay: 80ms">
+          <span class="text-gradient">{site.name}</span>
         </h1>
-        <p class="mt-4 text-lg font-medium text-muted md:text-xl">{site.headline}</p>
-        <p class="mt-6 max-w-xl font-serif text-2xl leading-snug text-ink md:text-[1.75rem]">
+        <p class="mt-5 text-lg font-medium text-muted md:text-xl" data-reveal style="--reveal-delay: 160ms">{site.headline}</p>
+        <p class="mt-6 max-w-xl font-serif text-2xl leading-snug text-ink md:text-[1.75rem]" data-reveal style="--reveal-delay: 240ms">
           {site.valueProp}
         </p>
-        <div class="mt-9 flex flex-wrap items-center gap-3">
+        <div class="mt-9 flex flex-wrap items-center gap-3" data-reveal style="--reveal-delay: 320ms">
           <Button href={mailto} size="lg">
             Let's talk <ArrowIcon />
           </Button>
@@ -50,16 +82,42 @@ const featured = (await getCaseStudies()).filter((s) => s.data.featured).slice(0
           </a>
         </div>
       </div>
-      <Headshot class="mx-auto w-full max-w-[15rem] sm:max-w-xs lg:mr-0 lg:max-w-sm" />
+      <div class="relative mx-auto w-full max-w-[15rem] sm:max-w-xs lg:mr-0 lg:max-w-sm" data-reveal="right" style="--reveal-delay: 200ms">
+        <Headshot class="animate-float" />
+        <!-- Floating stat chips -->
+        <div class="absolute -bottom-5 -left-6 rounded-2xl border border-line bg-surface/90 px-4 py-3 shadow-xl backdrop-blur sm:-left-10" aria-hidden="true">
+          <p class="font-serif text-2xl leading-none font-semibold text-indigo">15+</p>
+          <p class="mt-1 text-[0.7rem] font-semibold tracking-wider text-muted uppercase">Programs at once</p>
+        </div>
+        <div class="absolute -top-4 -right-4 rounded-2xl border border-line bg-surface/90 px-4 py-3 shadow-xl backdrop-blur sm:-right-8" aria-hidden="true">
+          <p class="font-serif text-2xl leading-none font-semibold text-violet">CSPO</p>
+          <p class="mt-1 text-[0.7rem] font-semibold tracking-wider text-muted uppercase">Certified</p>
+        </div>
+      </div>
     </div>
   </section>
 
   <!-- Impact strip -->
-  <section aria-labelledby="impact-title" class="border-y border-line bg-surface">
-    <div class="container-page py-14 md:py-20">
-      <h2 id="impact-title" class="eyebrow">Impact at a glance</h2>
-      <dl class="mt-10 grid grid-cols-2 gap-x-8 gap-y-12 sm:grid-cols-3 lg:grid-cols-4" data-reveal>
-        {impactMetrics.map((m) => <MetricCard value={m.value} label={m.label} />)}
+  <section aria-labelledby="impact-title" class="relative">
+    <div class="container-page">
+      <div class="flex items-center gap-4" data-reveal>
+        <h2 id="impact-title" class="eyebrow">Impact at a glance</h2>
+        <span class="h-px flex-1 bg-linear-to-r from-line to-transparent" aria-hidden="true"></span>
+      </div>
+      <dl class="mt-8 grid grid-cols-2 gap-4 md:gap-5 lg:grid-cols-4">
+        {
+          impactMetrics.map((m, i) => (
+            <MetricCard
+              value={m.value}
+              label={m.label}
+              tone={toneAt(i)}
+              card
+              highlight={i === 0}
+              delay={i * 70}
+              class:list={[i === 0 && 'col-span-2 lg:col-span-1 lg:row-span-2 lg:justify-end']}
+            />
+          ))
+        }
       </dl>
     </div>
   </section>
@@ -72,15 +130,28 @@ const featured = (await getCaseStudies()).filter((s) => s.data.featured).slice(0
       title="Delivery leadership with an engineer’s understanding"
       intro="I started as a PHP and WordPress developer before moving into Scrum, project and program leadership. That background lets me plan realistically, unblock teams quickly and explain technical trade-offs to clients in plain language."
     />
-    <ul class="mt-12 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2">
+    <ul class="mt-12 grid gap-5 sm:grid-cols-2">
       {
-        services.map((s, i) => (
-          <li class="bg-surface p-7 md:p-9" data-reveal>
-            <span class="font-serif text-sm font-semibold text-accent">0{i + 1}</span>
-            <h3 class="mt-3 text-xl font-semibold md:text-2xl">{s.title}</h3>
-            <p class="mt-3 leading-relaxed text-muted">{s.body}</p>
-          </li>
-        ))
+        services.map((s, i) => {
+          const t = tones[serviceTones[i] ?? 'teal'];
+          return (
+            <li
+              class:list={['group relative overflow-hidden rounded-2xl border border-line bg-surface p-7 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl md:p-9', t.border, t.glow]}
+              data-reveal={i % 2 === 0 ? 'left' : 'right'}
+              style={`--reveal-delay: ${i * 90}ms`}
+            >
+              <span class:list={['absolute inset-x-0 top-0 h-1 origin-left scale-x-0 bg-linear-to-r transition-transform duration-500 group-hover:scale-x-100', t.bar]} aria-hidden="true" />
+              <div class="flex items-center gap-4">
+                <span class:list={['flex size-12 items-center justify-center rounded-xl transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-6', t.soft, t.text]} aria-hidden="true">
+                  <Fragment set:html={serviceIcons[i]} />
+                </span>
+                <span class:list={['font-serif text-sm font-semibold', t.text]} aria-hidden="true">0{i + 1}</span>
+              </div>
+              <h3 class="mt-5 text-xl font-semibold md:text-2xl">{s.title}</h3>
+              <p class="mt-3 leading-relaxed text-muted">{s.body}</p>
+            </li>
+          );
+        })
       }
     </ul>
   </section>
@@ -98,9 +169,9 @@ const featured = (await getCaseStudies()).filter((s) => s.data.featured).slice(0
     </div>
     <ul class="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
       {
-        featured.map((study) => (
+        featured.map((study, i) => (
           <li>
-            <CaseStudyCard study={study} />
+            <CaseStudyCard study={study} tone={toneAt(i + 1)} delay={i * 100} />
           </li>
         ))
       }

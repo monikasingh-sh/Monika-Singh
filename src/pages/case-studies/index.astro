@@ -4,6 +4,7 @@ import SectionHeading from '../../components/SectionHeading.astro';
 import CaseStudyCard from '../../components/CaseStudyCard.astro';
 import ContactCTA from '../../components/ContactCTA.astro';
 import { getCaseStudies } from '../../lib/content';
+import { toneAt } from '../../lib/tones';
 
 const studies = await getCaseStudies();
 ---
@@ -21,9 +22,9 @@ const studies = await getCaseStudies();
     />
     <ul class="mt-14 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
       {
-        studies.map((study) => (
+        studies.map((study, i) => (
           <li>
-            <CaseStudyCard study={study} headingLevel="h2" />
+            <CaseStudyCard study={study} headingLevel="h2" tone={toneAt(i + 1)} delay={(i % 3) * 100} />
           </li>
         ))
       }
