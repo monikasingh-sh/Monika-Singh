@@ -19,8 +19,8 @@ const planned = certifications.filter((c) => c.status === 'planned');
     <SectionHeading
       as="h1"
       eyebrow="Skills"
-      title="The toolkit behind the delivery"
-      intro="Frameworks, practices and tools I use every day to keep programs predictable and stakeholders aligned."
+      title="What’s in my toolkit"
+      intro="The frameworks, rituals and tools I reach for every day to keep programs predictable and people on the same page."
     />
     <div class="mt-14 grid gap-6 lg:grid-cols-2">
       {skillGroups.map((g, i) => <SkillGroup title={g.title} skills={g.skills} tone={toneAt(i)} delay={(i % 2) * 100} />)}
@@ -28,7 +28,12 @@ const planned = certifications.filter((c) => c.status === 'planned');
   </section>
 
   <section aria-labelledby="certs-title" class="container-page mt-8 py-20 md:py-28" data-scheme-flip>
-    <SectionHeading id="certs-title" eyebrow="Credentials" title="Certifications & education" />
+    <SectionHeading
+      id="certs-title"
+      eyebrow="Certifications & education"
+      title="Certified, and not done learning"
+      intro="Two certifications in the bag, an MBA underway, and three more certifications on the roadmap."
+    />
 
     <div class="mt-12 grid gap-12 lg:grid-cols-2">
       <div data-reveal>
@@ -49,7 +54,7 @@ const planned = certifications.filter((c) => c.status === 'planned');
           }
         </ul>
 
-        <h4 class="mt-10 text-base font-semibold">Pursuing next</h4>
+        <h4 class="mt-10 text-base font-semibold">Up next on my roadmap</h4>
         <ul class="mt-4 space-y-3">
           {
             planned.map((c) => (

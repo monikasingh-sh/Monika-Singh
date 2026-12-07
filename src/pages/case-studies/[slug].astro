@@ -59,7 +59,7 @@ const { Content } = await render(study);
       {
         tags.length > 0 && (
           <div class="mt-12 max-w-3xl border-t border-line pt-8">
-            <h2 class="eyebrow">Skills in action</h2>
+            <h2 class="eyebrow">What I used</h2>
             <ul class="mt-4 flex flex-wrap gap-2">
               {tags.map((tag) => (
                 <li class="rounded-full border border-line bg-subtle px-3.5 py-1.5 text-sm">{tag}</li>
@@ -75,7 +75,7 @@ const { Content } = await render(study);
           class="group flex items-center justify-between gap-6 rounded-2xl border border-line bg-surface p-6 transition-colors hover:border-accent md:p-8"
         >
           <span>
-            <span class="eyebrow block">Next case study</span>
+            <span class="eyebrow block">Up next</span>
             <span class="mt-2 block font-serif text-xl font-semibold md:text-2xl">{next.data.title}</span>
           </span>
           <ArrowIcon class="size-6 shrink-0 text-accent transition-transform group-hover:translate-x-1" />

@@ -12,7 +12,7 @@ Portfolio site for Monika Singh (Senior Scrum Master / Agile PM). Astro 7, stati
 
 ## Content rules (important)
 
-- Copy is **first person**, confident and plain. Use **only facts already on the site** or supplied by Monika. **Never invent numbers, clients, dates or outcomes.**
+- Copy is **first person**, warm and a little playful ("Hey, I'm Monika 👋", "Proof, not promises"), but still professional for recruiters. Short sentences, active voice, no buzzword soup. Use **only facts already on the site** or supplied by Monika. **Never invent numbers, clients, dates or outcomes.**
 - **Never publish her phone number.** Contact is email (`monikasb910@gmail.com`) and LinkedIn only.
 - Certifications not yet earned (PMP, CSM, PMI-ACP) must stay labeled "In progress / planned".
 - Case studies follow `## Challenge` → `## Approach` → `## Outcome`.

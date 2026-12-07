@@ -1,6 +1,6 @@
 ---
-title: AI-powered project management workflows
-summary: I built Claude, ChatGPT and Gemini into client onboarding and documentation, cut project prep time by 30%+ and set a new standard for operational efficiency.
+title: "Teaching AI to do the boring bits"
+summary: "Claude, ChatGPT and Gemini now draft our onboarding and project documentation. Prep time dropped 30%+, and the workflow became the team’s new standard."
 company: Seahawk
 role: Web Operations Head & Senior Project Manager
 metrics:
@@ -13,16 +13,16 @@ order: 3
 
 ## Challenge
 
-Every new client and project meant hours of prep: onboarding material, requirement summaries, project documentation. This work matters, but much of it is repetitive, and every hour spent on it is an hour not spent on delivery or on the client.
+Every new client and every new project came with hours of prep: onboarding material, requirement summaries, project documentation. All of it matters. A lot of it is repetitive. And every hour spent on it is an hour not spent on delivery, or on the client.
 
 ## Approach
 
-I brought generative AI into the project management workflow on purpose, not as a novelty:
+I brought generative AI into the project management workflow on purpose, not as a party trick:
 
-- Used **Claude, ChatGPT and Gemini** to speed up **client onboarding** and **project documentation**.
-- Applied **prompt engineering** so outputs were consistent and needed little rework.
-- Kept a human review step, so AI handled the first draft and the team owned the final quality.
+- **Claude, ChatGPT and Gemini** now handle the first drafts for **client onboarding** and **project documentation**.
+- **Prompt engineering** keeps the output consistent, so drafts need little rework.
+- A **human review step** stays in place: the AI writes the first draft, the team owns the final quality.
 
 ## Outcome
 
-Project prep time fell by **30%+**, and the workflow became a **new standard for operational efficiency** across the team. It is also why I completed IBM's *Generative AI for Project Managers* certification: I wanted the practice to rest on solid fundamentals.
+Project prep time dropped by **30%+**, and the workflow became the team's **new standard for operational efficiency**. I liked it so much I went and got IBM's *Generative AI for Project Managers* certification, so the practice rests on solid fundamentals, not just enthusiasm.

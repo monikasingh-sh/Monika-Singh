@@ -1,6 +1,6 @@
 ---
-title: Delivering 15+ simultaneous programs across the US and UK
-summary: How I keep a $500K+ portfolio of web and IT programs moving across markets, methodologies and time zones without losing predictability.
+title: "15+ programs, two markets, one delivery rhythm"
+summary: "How I keep a $500K+ portfolio of US and UK web and IT programs moving to the same beat, across time zones, teams and methodologies."
 company: Seahawk
 role: Web Operations Head & Senior Project Manager
 period: Nov 2022 – Present
@@ -18,22 +18,22 @@ order: 1
 
 ## Challenge
 
-At Seahawk I own delivery for **15+ web and IT programs running at the same time** for clients in the US and the UK. No two are alike. Some clients want fixed-scope milestones, some want continuous iteration, and most want both. The teams are cross-functional, **10 to 20 people each**, spread across time zones. The portfolio is worth **$500K+**, so every slipped release and every scope surprise has a real cost.
+Picture this: **15+ web and IT programs running at once**, for clients on both sides of the Atlantic. Some want fixed milestones, some want to iterate every week, and most want a bit of both. Each program has a cross-functional team of **10 to 20 people**, spread across time zones. And the whole portfolio is worth **$500K+**, so a slipped release or a scope surprise isn't just awkward, it's expensive.
 
-The risk with that many moving parts is that each program runs on its own habits, reporting turns into guesswork, and leadership only hears about problems once they are expensive.
+Left alone, a portfolio like that drifts. Every program invents its own habits, reporting turns into guesswork, and leadership hears about problems only once they've grown teeth.
 
 ## Approach
 
-I matched the framework to the work instead of forcing one method on everything:
+I didn't force one method on everything. I matched the framework to the work:
 
-- **Scrum** for product-style builds with evolving requirements, **Kanban** for continuous and support-heavy streams, and **hybrid Agile-Waterfall** for clients who need fixed milestones with iterative delivery inside them.
-- **Story point estimation** and **release planning** so that dates come from the team's real capacity, not from hope.
-- **Burndown tracking** on every sprint, so drift is visible within days, not at the deadline.
-- A shared **Definition of Done** across teams, so "done" means the same thing to developers, QA and the client.
-- **Budget variance reporting** across the portfolio, giving leadership and clients one honest view of spend against plan.
+- **Scrum** for product-style builds where requirements evolve, **Kanban** for continuous, support-heavy streams, and **hybrid Agile-Waterfall** for clients who need fixed milestones with iterative delivery inside them.
+- **Story point estimation** and **release planning**, so dates come from the team's real capacity, not from wishful thinking.
+- **Burndown tracking** on every sprint, so drift shows up within days, not at the deadline.
+- One shared **Definition of Done**, so "done" means the same thing to developers, QA and the client.
+- **Budget variance reporting** across the portfolio: one honest view of spend against plan for leadership and clients.
 
-Because I started as a developer, I can sit with engineers, understand the trade-offs, and turn them into language clients can act on.
+And because I started as a developer, I can sit with engineers, understand the trade-offs and translate them into decisions clients can actually make.
 
 ## Outcome
 
-The portfolio now runs on a common delivery rhythm. Burndown, Definition of Done and variance reporting give clients and leadership one consistent picture across all **15+ programs** and the **$500K+** portfolio. Teams in different time zones work to the same standards, and risks surface early enough to act on.
+All **15+ programs** now run on a common delivery rhythm. Burndown, a shared Definition of Done and variance reporting give clients and leadership one consistent picture of the **$500K+** portfolio. Teams in different time zones work to the same standards, and risks surface early enough to do something about them.

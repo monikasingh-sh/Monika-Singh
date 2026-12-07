@@ -271,12 +271,20 @@
 @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
 @keyframes ping { 75%, 100% { transform: scale(2.2); opacity: 0; } }
 .animate-float { animation: float 6s ease-in-out infinite; }
+@keyframes wave {
+  0%, 60%, 100% { transform: rotate(0deg); }
+  10%, 30% { transform: rotate(14deg); }
+  20% { transform: rotate(-8deg); }
+  40% { transform: rotate(-4deg); }
+  50% { transform: rotate(10deg); }
+}
+.wave { animation: wave 2.6s ease-in-out 0.8s 2; }
 .animate-ping-soft { animation: ping 1.8s cubic-bezier(0, 0, 0.2, 1) infinite; }
 
 @media (prefers-reduced-motion: reduce) {
   :root.scheme-ready { transition: none; }
   .js [data-reveal] { opacity: 1; transform: none; transition: none; }
-  .scroll-progress, .parallax-slow, .parallax-fast, .animate-float, .animate-ping-soft { animation: none !important; }
+  .scroll-progress, .parallax-slow, .parallax-fast, .animate-float, .animate-ping-soft, .wave { animation: none !important; }
   .scroll-progress { display: none; }
   .rail-fill { animation: none !important; transform: none; }
 }

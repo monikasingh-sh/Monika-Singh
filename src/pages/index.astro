@@ -50,12 +50,14 @@ const featured = (await getCaseStudies()).filter((s) => s.data.featured).slice(0
             <span class="animate-ping-soft absolute inline-flex size-full rounded-full bg-accent opacity-60"></span>
             <span class="relative inline-flex size-2.5 rounded-full bg-accent"></span>
           </span>
-          {site.location} · {site.availability}
+          Based in {site.location} · open to remote roles
         </p>
-        <h1 id="hero-title" class="mt-6 text-5xl leading-[1.02] font-semibold md:text-6xl lg:text-7xl" data-reveal style="--reveal-delay: 80ms">
-          <span class="text-gradient">{site.name}</span>
+        <h1 id="hero-title" class="mt-6 text-5xl leading-[1.05] font-semibold md:text-6xl lg:text-7xl" data-reveal style="--reveal-delay: 80ms">
+          Hey, I’m <span class="text-gradient">{site.firstName}</span><span class="wave ml-3 inline-block origin-[70%_70%]" role="img" aria-label="waving hand">👋</span>
         </h1>
-        <p class="mt-5 text-lg font-medium text-muted md:text-xl" data-reveal style="--reveal-delay: 160ms">{site.headline}</p>
+        <p class="mt-5 text-lg font-medium text-muted md:text-xl" data-reveal style="--reveal-delay: 160ms">
+          <span class="text-ink">{site.name}</span>, Senior Scrum Master, Agile PM and Digital Transformation Lead.
+        </p>
         <p class="mt-6 max-w-xl font-serif text-2xl leading-snug text-ink md:text-[1.75rem]" data-reveal style="--reveal-delay: 240ms">
           {site.valueProp}
         </p>
@@ -101,7 +103,7 @@ const featured = (await getCaseStudies()).filter((s) => s.data.featured).slice(0
   <section aria-labelledby="impact-title" class="relative py-20 md:py-28" data-scheme-flip>
     <div class="container-page">
       <div class="flex items-center gap-4" data-reveal>
-        <h2 id="impact-title" class="eyebrow">Impact at a glance</h2>
+        <h2 id="impact-title" class="eyebrow">The scoreboard</h2>
         <span class="h-px flex-1 bg-linear-to-r from-line to-transparent" aria-hidden="true"></span>
       </div>
       <dl class="mt-8 grid grid-cols-2 gap-4 md:gap-5 lg:grid-cols-4">
@@ -126,9 +128,9 @@ const featured = (await getCaseStudies()).filter((s) => s.data.featured).slice(0
   <section aria-labelledby="services-title" class="container-page py-20 md:py-28">
     <SectionHeading
       id="services-title"
-      eyebrow="What I do"
-      title="Delivery leadership with an engineer’s understanding"
-      intro="I started as a PHP and WordPress developer before moving into Scrum, project and program leadership. That background lets me plan realistically, unblock teams quickly and explain technical trade-offs to clients in plain language."
+      eyebrow="What I bring"
+      title="A Scrum Master who’s actually written the code"
+      intro="I spent my first years as a PHP and WordPress developer, then crossed over to run the show. That’s my unfair advantage: I plan from real capacity, unblock engineers fast and turn tech-speak into plain English for clients."
     />
     <ul class="mt-12 grid gap-5 sm:grid-cols-2">
       {
@@ -161,11 +163,11 @@ const featured = (await getCaseStudies()).filter((s) => s.data.featured).slice(0
     <div class="flex flex-wrap items-end justify-between gap-6">
       <SectionHeading
         id="work-title"
-        eyebrow="Selected case studies"
-        title="Results I’ve delivered"
-        intro="Each story follows the same structure: the challenge, how I approached it and the outcome."
+        eyebrow="Proof, not promises"
+        title="Stories from the delivery trenches"
+        intro="Every story has the same shape: what was broken, what I did about it, and what changed."
       />
-      <Button href="/case-studies/" variant="ghost">All case studies <ArrowIcon /></Button>
+      <Button href="/case-studies/" variant="ghost">See all five stories <ArrowIcon /></Button>
     </div>
     <ul class="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
       {
