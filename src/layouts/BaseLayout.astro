@@ -45,7 +45,7 @@ const props = Astro.props;
     <Footer />
 
     <script>
-      // Scroll-reveal observer: fades/slides [data-reveal] elements in and counts
+      // Scroll observer: fades/slides [data-reveal] elements in and counts
       // [data-count] numbers up from zero the first time they come into view.
       const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       const items = document.querySelectorAll<HTMLElement>('[data-reveal]');
@@ -65,6 +65,26 @@ const props = Astro.props;
         };
         requestAnimationFrame(tick);
       };
+
+      // Scroll light/dark switch: while a [data-scheme-flip] section crosses the middle of
+      // the screen, <html> gets .scheme-flip and the palette cross-fades to the opposite theme.
+      const root = document.documentElement;
+      requestAnimationFrame(() => requestAnimationFrame(() => root.classList.add('scheme-ready')));
+      const flipSections = document.querySelectorAll<HTMLElement>('[data-scheme-flip]');
+      if (!reduce && flipSections.length && 'IntersectionObserver' in window) {
+        const active = new Set<Element>();
+        const flipIO = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (entry.isIntersecting) active.add(entry.target);
+              else active.delete(entry.target);
+            }
+            root.classList.toggle('scheme-flip', active.size > 0);
+          },
+          { rootMargin: '-50% 0px -50% 0px' },
+        );
+        flipSections.forEach((el) => flipIO.observe(el));
+      }
 
       if (reduce || !('IntersectionObserver' in window)) {
         items.forEach((el) => el.classList.add('is-visible'));

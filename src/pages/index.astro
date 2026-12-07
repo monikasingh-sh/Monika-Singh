@@ -33,7 +33,7 @@ const featured = (await getCaseStudies()).filter((s) => s.data.featured).slice(0
   <!-- Hero -->
   <section aria-labelledby="hero-title" class="relative isolate">
     <!-- Decorative gradient backdrop with gentle parallax -->
-    <div class="pointer-events-none absolute inset-0 -z-10 overflow-hidden" aria-hidden="true">
+    <div class="pointer-events-none absolute inset-0 -z-10 overflow-hidden [mask-image:linear-gradient(to_bottom,black_65%,transparent)]" aria-hidden="true">
       <div class="parallax-slow absolute -top-40 -left-32 size-[32rem] rounded-full bg-accent/20 blur-3xl dark:bg-accent/10"></div>
       <div class="parallax-fast absolute top-10 right-[-10rem] size-[30rem] rounded-full bg-violet/20 blur-3xl dark:bg-violet/15"></div>
       <div class="parallax-slow absolute bottom-[-12rem] left-1/3 size-[26rem] rounded-full bg-indigo/15 blur-3xl"></div>
@@ -98,7 +98,7 @@ const featured = (await getCaseStudies()).filter((s) => s.data.featured).slice(0
   </section>
 
   <!-- Impact strip -->
-  <section aria-labelledby="impact-title" class="relative">
+  <section aria-labelledby="impact-title" class="relative py-20 md:py-28" data-scheme-flip>
     <div class="container-page">
       <div class="flex items-center gap-4" data-reveal>
         <h2 id="impact-title" class="eyebrow">Impact at a glance</h2>
@@ -123,7 +123,7 @@ const featured = (await getCaseStudies()).filter((s) => s.data.featured).slice(0
   </section>
 
   <!-- What I do -->
-  <section aria-labelledby="services-title" class="container-page mt-24 md:mt-32">
+  <section aria-labelledby="services-title" class="container-page py-20 md:py-28">
     <SectionHeading
       id="services-title"
       eyebrow="What I do"
@@ -157,7 +157,7 @@ const featured = (await getCaseStudies()).filter((s) => s.data.featured).slice(0
   </section>
 
   <!-- Featured case studies -->
-  <section aria-labelledby="work-title" class="container-page mt-24 md:mt-32">
+  <section aria-labelledby="work-title" class="container-page py-20 md:py-28" data-scheme-flip>
     <div class="flex flex-wrap items-end justify-between gap-6">
       <SectionHeading
         id="work-title"

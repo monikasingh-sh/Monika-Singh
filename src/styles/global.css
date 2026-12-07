@@ -16,10 +16,35 @@
   src: url('/fonts/source-serif-4-latin-wght.woff2') format('woff2-variations');
 }
 
-/* Dark mode is driven by a `dark` class on <html>, set by the theme toggle. */
-@custom-variant dark (&:where(.dark, .dark *));
+/*
+ * Theme model
+ * - `.dark` on <html> is the visitor's chosen theme (theme toggle / system setting).
+ * - `.scheme-flip` on <html> is added by the scroll observer while a section marked
+ *   `data-scheme-flip` sits in the middle of the screen: the page switches to the
+ *   OPPOSITE theme, then switches back as you scroll on.
+ * `dark:` follows what is on screen; `theme-dark:` follows the visitor's chosen theme.
+ */
+@custom-variant dark (&:where(.dark:not(.scheme-flip), .dark:not(.scheme-flip) *, .scheme-flip:not(.dark), .scheme-flip:not(.dark) *));
+@custom-variant theme-dark (&:where(.dark, .dark *));
 
 /* ---------- Design tokens ---------- */
+/* Registered as colors so the whole palette can animate when the scheme flips. */
+@property --c-bg { syntax: '<color>'; inherits: true; initial-value: transparent; }
+@property --c-surface { syntax: '<color>'; inherits: true; initial-value: transparent; }
+@property --c-subtle { syntax: '<color>'; inherits: true; initial-value: transparent; }
+@property --c-ink { syntax: '<color>'; inherits: true; initial-value: transparent; }
+@property --c-muted { syntax: '<color>'; inherits: true; initial-value: transparent; }
+@property --c-border { syntax: '<color>'; inherits: true; initial-value: transparent; }
+@property --c-accent { syntax: '<color>'; inherits: true; initial-value: transparent; }
+@property --c-accent-hover { syntax: '<color>'; inherits: true; initial-value: transparent; }
+@property --c-accent-soft { syntax: '<color>'; inherits: true; initial-value: transparent; }
+@property --c-on-accent { syntax: '<color>'; inherits: true; initial-value: transparent; }
+@property --c-indigo { syntax: '<color>'; inherits: true; initial-value: transparent; }
+@property --c-violet { syntax: '<color>'; inherits: true; initial-value: transparent; }
+@property --c-amber { syntax: '<color>'; inherits: true; initial-value: transparent; }
+@property --c-rose { syntax: '<color>'; inherits: true; initial-value: transparent; }
+@property --c-sky { syntax: '<color>'; inherits: true; initial-value: transparent; }
+
 :root {
   --c-bg: #fafaf9;
   --c-surface: #ffffff;
@@ -40,7 +65,8 @@
   color-scheme: light;
 }
 
-.dark {
+.dark,
+:root.scheme-flip:not(.dark) {
   --c-bg: #0c1117;
   --c-surface: #141b23;
   --c-subtle: #1a232d;
@@ -57,6 +83,46 @@
   --c-rose: #fda4af;
   --c-sky: #7dd3fc;
   color-scheme: dark;
+}
+
+:root.dark.scheme-flip {
+  --c-bg: #fafaf9;
+  --c-surface: #ffffff;
+  --c-subtle: #f5f5f4;
+  --c-ink: #1c1917;
+  --c-muted: #57534e;
+  --c-border: #e7e5e4;
+  --c-accent: #0f766e;
+  --c-accent-hover: #115e59;
+  --c-accent-soft: #f0fdfa;
+  --c-on-accent: #ffffff;
+  /* Supporting colors: used for tints, icons, numbers and gradients. All pass 4.5:1 on surface. */
+  --c-indigo: #4f46e5;
+  --c-violet: #7c3aed;
+  --c-amber: #b45309;
+  --c-rose: #be123c;
+  --c-sky: #0369a1;
+  color-scheme: light;
+}
+
+/* Smooth light/dark cross-fade (scroll flips and the theme toggle). */
+:root.scheme-ready {
+  transition:
+    --c-bg 0.7s ease,
+    --c-surface 0.7s ease,
+    --c-subtle 0.7s ease,
+    --c-ink 0.7s ease,
+    --c-muted 0.7s ease,
+    --c-border 0.7s ease,
+    --c-accent 0.7s ease,
+    --c-accent-hover 0.7s ease,
+    --c-accent-soft 0.7s ease,
+    --c-on-accent 0.7s ease,
+    --c-indigo 0.7s ease,
+    --c-violet 0.7s ease,
+    --c-amber 0.7s ease,
+    --c-rose 0.7s ease,
+    --c-sky 0.7s ease;
 }
 
 @theme inline {
@@ -208,6 +274,7 @@
 .animate-ping-soft { animation: ping 1.8s cubic-bezier(0, 0, 0.2, 1) infinite; }
 
 @media (prefers-reduced-motion: reduce) {
+  :root.scheme-ready { transition: none; }
   .js [data-reveal] { opacity: 1; transform: none; transition: none; }
   .scroll-progress, .parallax-slow, .parallax-fast, .animate-float, .animate-ping-soft { animation: none !important; }
   .scroll-progress { display: none; }
