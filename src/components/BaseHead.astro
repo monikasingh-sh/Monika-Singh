@@ -21,7 +21,8 @@ const {
 } = Astro.props;
 
 const fullTitle = title ? `${title} | ${site.name}` : site.defaultTitle;
-const canonical = new URL(Astro.url.pathname.replace(/\/$/, '') || '/', Astro.site);
+// Trailing slash matches the folder-style build output and the sitemap.
+const canonical = new URL(Astro.url.pathname.replace(/\/?$/, '/'), Astro.site);
 const imageUrl = new URL(image, Astro.site);
 
 const personSchema = {

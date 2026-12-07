@@ -25,7 +25,7 @@ const { Content } = await render(study);
     <header class="container-page pt-12 md:pt-20">
       <nav aria-label="Breadcrumb">
         <ol class="flex items-center gap-2 text-sm text-muted">
-          <li><a href="/case-studies" class="hover:text-accent">Case studies</a></li>
+          <li><a href="/case-studies/" class="hover:text-accent">Case studies</a></li>
           <li aria-hidden="true">/</li>
           <li aria-current="page" class="truncate text-ink">{company}</li>
         </ol>
@@ -70,7 +70,7 @@ const { Content } = await render(study);
 
       <nav aria-label="Next case study" class="mt-16 max-w-3xl">
         <a
-          href={`/case-studies/${next.id}`}
+          href={`/case-studies/${next.id}/`}
           class="group flex items-center justify-between gap-6 rounded-2xl border border-line bg-surface p-6 transition-colors hover:border-accent md:p-8"
         >
           <span>

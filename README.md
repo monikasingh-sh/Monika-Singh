@@ -94,9 +94,19 @@ The schemas for both collections live in `src/content.config.ts`. If a file is m
 
 `public/og-image.png` (1200×630) is the preview image shown when the site is shared on LinkedIn, Slack and similar. It was generated from `scripts/og-image.html`. To change it, edit that HTML file and run `npm run og`. This needs Playwright installed globally (`npm i -g playwright && npx playwright install chromium`). You can also replace the PNG with any 1200×630 image.
 
-## Deploying to Vercel
+## Deploying to Spacefast
 
-The site is fully static, so it needs no Vercel adapter. `vercel.json` already sets the build command, clean URLs and cache headers.
+Spacefast builds Astro sites straight from GitHub. This site is fully static, so it needs no adapter or runtime configuration.
+
+1. Sign in to Spacefast and connect your GitHub account.
+2. Create a new site from the `monikasingh-sh/Monika-Singh` repository and pick the branch to deploy.
+3. If Spacefast asks for build settings, use build command `npm run build`, output directory `dist`, and Node.js 22 or newer.
+4. Deploy. Spacefast gives you a live URL, and every push to that branch redeploys.
+5. Put the live URL (or your custom domain) into `SITE_URL` in `astro.config.mjs` and the `Sitemap:` line in `public/robots.txt`, then push.
+
+## Deploying to Vercel (alternative)
+
+The site is fully static, so it needs no Vercel adapter. `vercel.json` already sets the build command, trailing slashes and cache headers.
 
 1. Push this repository to GitHub.
 2. In Vercel: **Add New → Project**, import the repository. It detects Astro automatically. Keep the defaults (build command `npm run build`, output directory `dist`).

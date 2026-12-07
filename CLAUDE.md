@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Portfolio site for Monika Singh (Senior Scrum Master / Agile PM). Astro 7, static output, TypeScript strict, Tailwind CSS v4. Deployed on Vercel.
+Portfolio site for Monika Singh (Senior Scrum Master / Agile PM). Astro 7, static output, TypeScript strict, Tailwind CSS v4. Deploys to any static host (Spacefast or Vercel); build output is folder-style (`page/index.html`), and canonical URLs end in `/`.
 
 ## Commands
 
