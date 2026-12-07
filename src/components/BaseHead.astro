@@ -1,0 +1,98 @@
+---
+/**
+ * SEO head: title, description, canonical, Open Graph, Twitter and JSON-LD Person schema.
+ */
+import { site } from '../data/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  type?: 'website' | 'article' | 'profile';
+  noindex?: boolean;
+}
+
+const {
+  title,
+  description = site.description,
+  image = site.ogImage,
+  type = 'website',
+  noindex = false,
+} = Astro.props;
+
+const fullTitle = title ? `${title} | ${site.name}` : site.defaultTitle;
+const canonical = new URL(Astro.url.pathname.replace(/\/$/, '') || '/', Astro.site);
+const imageUrl = new URL(image, Astro.site);
+
+const personSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: site.name,
+  jobTitle: 'Senior Scrum Master & Agile Project Manager',
+  description: site.description,
+  url: Astro.site?.toString(),
+  image: new URL(site.headshot, Astro.site).toString(),
+  email: `mailto:${site.email}`,
+  sameAs: [site.linkedin],
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Delhi',
+    addressCountry: 'IN',
+  },
+  worksFor: { '@type': 'Organization', name: 'Seahawk' },
+  alumniOf: { '@type': 'CollegeOrUniversity', name: 'JIMS, GGSIPU' },
+  hasCredential: [
+    {
+      '@type': 'EducationalOccupationalCredential',
+      name: 'Certified Scrum Product Owner (CSPO)',
+      credentialCategory: 'certification',
+      recognizedBy: { '@type': 'Organization', name: 'Scrum Alliance' },
+    },
+  ],
+  knowsAbout: [
+    'Scrum',
+    'Kanban',
+    'Agile project management',
+    'Program management',
+    'Stakeholder management',
+    'Change management',
+    'AI-powered workflows',
+  ],
+};
+---
+
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{fullTitle}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonical} />
+{noindex && <meta name="robots" content="noindex" />}
+<meta name="author" content={site.name} />
+<meta name="generator" content={Astro.generator} />
+
+<link rel="preload" href="/fonts/inter-latin-wght.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="/fonts/source-serif-4-latin-wght.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="sitemap" href="/sitemap-index.xml" />
+<meta name="theme-color" content="#fafaf9" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#0c1117" media="(prefers-color-scheme: dark)" />
+
+<!-- Open Graph -->
+<meta property="og:type" content={type} />
+<meta property="og:site_name" content={site.name} />
+<meta property="og:title" content={fullTitle} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:image" content={imageUrl} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content={`${site.name}, ${site.title}`} />
+<meta property="og:locale" content="en_US" />
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={fullTitle} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={imageUrl} />
+
+<script type="application/ld+json" set:html={JSON.stringify(personSchema)} />

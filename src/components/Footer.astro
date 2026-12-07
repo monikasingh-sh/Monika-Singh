@@ -1,0 +1,46 @@
+---
+import { navLinks, site, mailto } from '../data/site';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="mt-24 border-t border-line bg-surface">
+  <div class="container-page grid gap-10 py-12 md:grid-cols-[2fr_1fr_1fr]">
+    <div>
+      <p class="font-serif text-xl font-semibold">{site.name}</p>
+      <p class="mt-2 max-w-sm text-sm text-muted">{site.headline}</p>
+      <p class="mt-4 text-sm text-muted">{site.location} · {site.availability}</p>
+    </div>
+
+    <nav aria-label="Footer">
+      <p class="eyebrow">Explore</p>
+      <ul class="mt-4 space-y-2 text-sm">
+        {
+          navLinks.map((link) => (
+            <li>
+              <a href={link.href} class="text-muted hover:text-accent">
+                {link.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div>
+      <p class="eyebrow">Connect</p>
+      <ul class="mt-4 space-y-2 text-sm">
+        <li><a href={mailto} class="text-muted break-all hover:text-accent">{site.email}</a></li>
+        <li>
+          <a href={site.linkedin} class="text-muted hover:text-accent" rel="noopener" target="_blank">
+            LinkedIn<span class="sr-only"> (opens in a new tab)</span>
+          </a>
+        </li>
+        <li><a href={site.resume} class="text-muted hover:text-accent" download>Download resume (PDF)</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="border-t border-line">
+    <p class="container-page py-6 text-xs text-muted">© {year} {site.name}. All rights reserved.</p>
+  </div>
+</footer>

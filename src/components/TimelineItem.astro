@@ -1,0 +1,48 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { formatMonth, isoMonth } from '../lib/format';
+
+interface Props {
+  job: CollectionEntry<'experience'>;
+  current?: boolean;
+}
+
+const { job, current = false } = Astro.props;
+const { role, company, location, remote, start, end, highlights } = job.data;
+---
+
+<li class="relative pb-12 pl-10 last:pb-0 md:pl-0" data-reveal>
+  <!-- Dot on the rail -->
+  <span
+    class:list={[
+      'absolute top-1.5 left-0 size-4 rounded-full border-[3px] md:left-[calc(12rem+2rem)] md:-translate-x-1/2',
+      current ? 'border-accent bg-accent' : 'border-accent bg-bg',
+    ]}
+    aria-hidden="true"></span>
+
+  <div class="md:grid md:grid-cols-[12rem_1fr] md:gap-16">
+    <p class="text-sm font-medium text-muted md:pt-0.5 md:text-right">
+      <time datetime={isoMonth(start)}>{formatMonth(start)}</time>
+      <span aria-hidden="true"> – </span><span class="sr-only"> to </span>
+      {end === 'present' ? 'Present' : <time datetime={isoMonth(end)}>{formatMonth(end)}</time>}
+    </p>
+
+    <div class="mt-1 md:mt-0">
+      <h2 class="text-xl font-semibold md:text-2xl">{role}</h2>
+      <p class="mt-1 text-base text-muted">
+        <span class="font-medium text-ink">{company}</span>
+        <span aria-hidden="true"> · </span>
+        {location}{remote && ' (remote)'}
+      </p>
+      <ul class="mt-4 space-y-2.5">
+        {
+          highlights.map((point) => (
+            <li class="relative pl-5 leading-relaxed text-ink before:absolute before:top-[0.7em] before:left-0 before:size-1.5 before:rounded-full before:bg-accent">
+              {point}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</li>

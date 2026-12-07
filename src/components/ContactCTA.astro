@@ -1,0 +1,39 @@
+---
+import { site, mailto } from '../data/site';
+import Button from './Button.astro';
+
+interface Props {
+  title?: string;
+  body?: string;
+}
+
+const {
+  title = 'Need someone to own delivery?',
+  body = 'I’m open to Senior Scrum Master, Agile Project Manager and Program Manager roles, remote across the US, UK and India. Let’s talk about what your teams need.',
+} = Astro.props;
+---
+
+<section aria-labelledby="cta-title" class="container-page mt-24">
+  <div class="relative overflow-hidden rounded-3xl bg-accent px-6 py-14 text-on-accent dark:border dark:border-line dark:bg-accent-soft dark:text-ink md:px-14 md:py-20" data-reveal>
+    <div class="pointer-events-none absolute -top-24 -right-24 size-72 rounded-full bg-white/10 dark:bg-black/10" aria-hidden="true"></div>
+    <div class="relative max-w-2xl">
+      <h2 id="cta-title" class="text-3xl font-semibold text-on-accent md:text-5xl dark:text-ink">{title}</h2>
+      <p class="mt-5 text-lg leading-relaxed opacity-90">{body}</p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <Button href={mailto} size="lg" class="bg-surface! text-ink! hover:bg-subtle! dark:bg-accent! dark:text-on-accent! dark:hover:bg-accent-hover!">Let's talk</Button>
+        <Button
+          href={site.resume}
+          size="lg"
+          variant="secondary"
+          download
+          class="border-on-accent/40! bg-transparent! text-on-accent! hover:border-on-accent! dark:border-line! dark:text-ink! dark:hover:border-accent!"
+        >
+          Download resume
+        </Button>
+      </div>
+      <p class="mt-6 text-sm opacity-85">
+        Or email me directly at <a href={mailto} class="font-medium underline underline-offset-4">{site.email}</a>
+      </p>
+    </div>
+  </div>
+</section>

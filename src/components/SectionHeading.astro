@@ -1,0 +1,25 @@
+---
+interface Props {
+  eyebrow?: string;
+  title: string;
+  intro?: string;
+  as?: 'h1' | 'h2';
+  id?: string;
+}
+
+const { eyebrow, title, intro, as: Tag = 'h2', id } = Astro.props;
+---
+
+<div class="max-w-2xl" data-reveal>
+  {eyebrow && <p class="eyebrow mb-3">{eyebrow}</p>}
+  <Tag
+    id={id}
+    class:list={[
+      'font-semibold',
+      Tag === 'h1' ? 'text-4xl md:text-5xl lg:text-6xl' : 'text-3xl md:text-4xl',
+    ]}
+  >
+    {title}
+  </Tag>
+  {intro && <p class="mt-4 text-lg leading-relaxed text-muted">{intro}</p>}
+</div>

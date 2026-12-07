@@ -1,0 +1,148 @@
+@import 'tailwindcss';
+
+/* Self-hosted Latin variable fonts (files in public/fonts, preloaded in BaseHead). */
+@font-face {
+  font-family: 'Inter Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('/fonts/inter-latin-wght.woff2') format('woff2-variations');
+}
+@font-face {
+  font-family: 'Source Serif 4 Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 900;
+  src: url('/fonts/source-serif-4-latin-wght.woff2') format('woff2-variations');
+}
+
+/* Dark mode is driven by a `dark` class on <html>, set by the theme toggle. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ---------- Design tokens ---------- */
+:root {
+  --c-bg: #fafaf9;
+  --c-surface: #ffffff;
+  --c-subtle: #f5f5f4;
+  --c-ink: #1c1917;
+  --c-muted: #57534e;
+  --c-border: #e7e5e4;
+  --c-accent: #0f766e;
+  --c-accent-hover: #115e59;
+  --c-accent-soft: #f0fdfa;
+  --c-on-accent: #ffffff;
+  color-scheme: light;
+}
+
+.dark {
+  --c-bg: #0c1117;
+  --c-surface: #141b23;
+  --c-subtle: #1a232d;
+  --c-ink: #e7e5e4;
+  --c-muted: #a8a29e;
+  --c-border: #27313c;
+  --c-accent: #5eead4;
+  --c-accent-hover: #99f6e4;
+  --c-accent-soft: #10302d;
+  --c-on-accent: #042f2e;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--c-bg);
+  --color-surface: var(--c-surface);
+  --color-subtle: var(--c-subtle);
+  --color-ink: var(--c-ink);
+  --color-muted: var(--c-muted);
+  --color-line: var(--c-border);
+  --color-accent: var(--c-accent);
+  --color-accent-hover: var(--c-accent-hover);
+  --color-accent-soft: var(--c-accent-soft);
+  --color-on-accent: var(--c-on-accent);
+}
+
+@theme {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-serif: 'Source Serif 4 Variable', ui-serif, Georgia, serif;
+}
+
+/* ---------- Base ---------- */
+@layer base {
+  html {
+    @apply bg-bg text-ink font-sans antialiased;
+    scroll-behavior: smooth;
+    text-rendering: optimizeLegibility;
+  }
+  h1, h2, h3, h4 {
+    @apply font-serif text-ink;
+    font-optical-sizing: auto;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+  p { text-wrap: pretty; }
+  ::selection { @apply bg-accent text-on-accent; }
+  :focus-visible {
+    outline: 3px solid var(--c-accent);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* ---------- Utilities ---------- */
+@utility container-page {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 72rem;
+  padding-inline: 1.25rem;
+  @media (width >= 48rem) { padding-inline: 2rem; }
+}
+
+@utility eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--c-accent);
+}
+
+/* Reveal on scroll: only hides content once JS has confirmed it can reveal it. */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+.js [data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .js [data-reveal] { opacity: 1; transform: none; transition: none; }
+}
+
+/* Long-form Markdown (case studies) */
+.prose-body { @apply text-lg leading-relaxed text-ink; }
+.prose-body > * + * { margin-top: 1.1em; }
+.prose-body h2 {
+  @apply mt-12 mb-2 text-2xl font-semibold md:text-3xl;
+}
+.prose-body h2::before {
+  content: '';
+  display: block;
+  width: 2.5rem;
+  height: 3px;
+  margin-bottom: 1rem;
+  background: var(--c-accent);
+  border-radius: 2px;
+}
+.prose-body ul { @apply list-disc space-y-2 pl-6; }
+.prose-body li::marker { color: var(--c-accent); }
+.prose-body strong { @apply font-semibold text-ink; }
+.prose-body a { @apply text-accent underline underline-offset-4; }

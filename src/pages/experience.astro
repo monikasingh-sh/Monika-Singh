@@ -1,0 +1,37 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import TimelineItem from '../components/TimelineItem.astro';
+import ContactCTA from '../components/ContactCTA.astro';
+import Button from '../components/Button.astro';
+import { site } from '../data/site';
+import { getExperience } from '../lib/content';
+
+const jobs = await getExperience();
+---
+
+<BaseLayout
+  title="Experience"
+  description="Monika Singh's career: from PHP and WordPress developer to Scrum Master, Senior Project Manager and Web Operations Head delivering for US and UK clients."
+>
+  <section class="container-page pt-14 md:pt-20">
+    <div class="flex flex-wrap items-end justify-between gap-6">
+      <SectionHeading
+        as="h1"
+        eyebrow="Experience"
+        title="From writing the code to leading the delivery"
+        intro="7+ years across web development, Scrum and program leadership. Every role built on the one before it."
+      />
+      <Button href={site.resume} variant="secondary" download>Download resume (PDF)</Button>
+    </div>
+
+    <div class="relative mt-16">
+      <!-- Vertical rail -->
+      <span class="absolute top-2 bottom-2 left-[7px] w-px bg-line md:left-[calc(12rem+2rem)]" aria-hidden="true"></span>
+      <ol class="relative">
+        {jobs.map((job) => <TimelineItem job={job} current={job.data.end === 'present'} />)}
+      </ol>
+    </div>
+  </section>
+  <ContactCTA />
+</BaseLayout>

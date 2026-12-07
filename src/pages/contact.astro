@@ -1,0 +1,48 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import Button from '../components/Button.astro';
+import ArrowIcon from '../components/ArrowIcon.astro';
+import { site, mailto } from '../data/site';
+---
+
+<BaseLayout
+  title="Contact"
+  description="Contact Monika Singh, Senior Scrum Master and Agile Project Manager, about remote roles across the US, UK and India."
+>
+  <section class="container-page pt-14 md:pt-20">
+    <div class="grid gap-14 lg:grid-cols-[1.2fr_1fr] lg:gap-20">
+      <div>
+        <SectionHeading
+          as="h1"
+          eyebrow="Contact"
+          title="Let’s talk about your next delivery challenge"
+          intro="I’m open to Senior Scrum Master, Agile Project Manager and Program Manager roles, remote across the US, UK and India. Email is the fastest way to reach me."
+        />
+        <div class="mt-10 flex flex-wrap gap-3" data-reveal>
+          <Button href={mailto} size="lg">Let's talk <ArrowIcon /></Button>
+          <Button href={site.resume} size="lg" variant="secondary" download>Download resume</Button>
+        </div>
+      </div>
+
+      <dl class="divide-y divide-line self-start rounded-2xl border border-line bg-surface px-6 md:px-8" data-reveal>
+        <div class="py-6">
+          <dt class="eyebrow">Email</dt>
+          <dd class="mt-2 text-lg break-all"><a href={mailto} class="font-medium hover:text-accent">{site.email}</a></dd>
+        </div>
+        <div class="py-6">
+          <dt class="eyebrow">LinkedIn</dt>
+          <dd class="mt-2 text-lg">
+            <a href={site.linkedin} target="_blank" rel="noopener" class="font-medium hover:text-accent">
+              linkedin.com/in/monika-singh<span class="sr-only"> (opens in a new tab)</span>
+            </a>
+          </dd>
+        </div>
+        <div class="py-6">
+          <dt class="eyebrow">Location</dt>
+          <dd class="mt-2 text-lg">{site.location} · {site.availability}</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+</BaseLayout>
