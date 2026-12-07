@@ -1,7 +1,7 @@
 ---
 /**
  * Headshot with a colorful monogram fallback. Drop a photo at public/images/monika.jpg
- * (portrait, at least 800×1000) and it appears automatically at build time.
+ * (4:5 portrait, at least 640×800) and it appears automatically at build time.
  */
 import { site } from '../data/site';
 import { publicFileExists } from '../lib/assets';
@@ -23,8 +23,8 @@ const hasPhoto = publicFileExists(site.headshot);
         <img
           src={site.headshot}
           alt={`Portrait of ${site.name}`}
-          width="800"
-          height="1000"
+          width="640"
+          height="800"
           class="size-full rounded-[calc(1.75rem-3px)] object-cover"
           loading="eager"
           fetchpriority="high"
