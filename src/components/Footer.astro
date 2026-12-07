@@ -1,5 +1,6 @@
 ---
 import { navLinks, site, mailto } from '../data/site';
+import { hasResume } from '../lib/assets';
 
 const year = new Date().getFullYear();
 ---
@@ -36,7 +37,7 @@ const year = new Date().getFullYear();
             LinkedIn<span class="sr-only"> (opens in a new tab)</span>
           </a>
         </li>
-        <li><a href={site.resume} class="text-muted hover:text-accent" download>Download resume (PDF)</a></li>
+        {hasResume && <li><a href={site.resume} class="text-muted hover:text-accent" download>Download resume (PDF)</a></li>}
       </ul>
     </div>
   </div>

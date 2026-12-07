@@ -1,6 +1,7 @@
 ---
 import { site, mailto } from '../data/site';
 import Button from './Button.astro';
+import { hasResume } from '../lib/assets';
 
 interface Props {
   title?: string;
@@ -21,15 +22,19 @@ const {
       <p class="mt-5 text-lg leading-relaxed opacity-90">{body}</p>
       <div class="mt-8 flex flex-wrap gap-3">
         <Button href={mailto} size="lg" class="bg-surface! text-ink! hover:bg-subtle! dark:bg-accent! dark:text-on-accent! dark:hover:bg-accent-hover!">Let's talk</Button>
-        <Button
-          href={site.resume}
-          size="lg"
-          variant="secondary"
-          download
-          class="border-on-accent/40! bg-transparent! text-on-accent! hover:border-on-accent! dark:border-line! dark:text-ink! dark:hover:border-accent!"
-        >
-          Download resume
-        </Button>
+        {
+          hasResume && (
+            <Button
+              href={site.resume}
+              size="lg"
+              variant="secondary"
+              download
+              class="border-on-accent/40! bg-transparent! text-on-accent! hover:border-on-accent! dark:border-line! dark:text-ink! dark:hover:border-accent!"
+            >
+              Download resume
+            </Button>
+          )
+        }
       </div>
       <p class="mt-6 text-sm opacity-85">
         Or email me directly at <a href={mailto} class="font-medium underline underline-offset-4">{site.email}</a>

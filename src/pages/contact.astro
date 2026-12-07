@@ -4,6 +4,7 @@ import SectionHeading from '../components/SectionHeading.astro';
 import Button from '../components/Button.astro';
 import ArrowIcon from '../components/ArrowIcon.astro';
 import { site, mailto } from '../data/site';
+import { hasResume } from '../lib/assets';
 ---
 
 <BaseLayout
@@ -21,7 +22,7 @@ import { site, mailto } from '../data/site';
         />
         <div class="mt-10 flex flex-wrap gap-3" data-reveal>
           <Button href={mailto} size="lg">Let's talk <ArrowIcon /></Button>
-          <Button href={site.resume} size="lg" variant="secondary" download>Download resume</Button>
+          {hasResume && <Button href={site.resume} size="lg" variant="secondary" download>Download resume</Button>}
         </div>
       </div>
 

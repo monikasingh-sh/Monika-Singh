@@ -9,6 +9,7 @@ import Headshot from '../components/Headshot.astro';
 import ArrowIcon from '../components/ArrowIcon.astro';
 import { site, mailto, impactMetrics, services } from '../data/site';
 import { getCaseStudies } from '../lib/content';
+import { hasResume } from '../lib/assets';
 
 const featured = (await getCaseStudies()).filter((s) => s.data.featured).slice(0, 3);
 ---
@@ -30,10 +31,14 @@ const featured = (await getCaseStudies()).filter((s) => s.data.featured).slice(0
           <Button href={mailto} size="lg">
             Let's talk <ArrowIcon />
           </Button>
-          <Button href={site.resume} size="lg" variant="secondary" download>
-            <svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5 10 13l4.5-4.5M4 16h12"></path></svg>
-            Download resume
-          </Button>
+          {
+            hasResume && (
+              <Button href={site.resume} size="lg" variant="secondary" download>
+                <svg class="size-4" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3v10M5.5 8.5 10 13l4.5-4.5M4 16h12"></path></svg>
+                Download resume
+              </Button>
+            )
+          }
           <a
             href={site.linkedin}
             target="_blank"

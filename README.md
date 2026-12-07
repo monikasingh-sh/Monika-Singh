@@ -28,7 +28,7 @@ Other commands:
 
 | File | Where | Notes |
 | :--- | :---- | :---- |
-| Resume | `public/Monika_Singh_Resume.pdf` | Every "Download resume" button links here. |
+| Resume | `public/Monika_Singh_Resume.pdf` | The "Download resume" buttons appear automatically once this file exists (checked at build time), so the live site never links to a missing file. |
 | Headshot | `public/images/monika.jpg` | Portrait, ideally 800×1000 px or larger (4:5). Until it exists, the site shows an "MS" placeholder. The photo is picked up at **build time**, so restart `npm run dev` after adding it. |
 
 ## Editing content

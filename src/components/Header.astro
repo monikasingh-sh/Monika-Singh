@@ -1,5 +1,6 @@
 ---
 import { navLinks, site, mailto } from '../data/site';
+import { hasResume } from '../lib/assets';
 import ThemeToggle from './ThemeToggle.astro';
 import Button from './Button.astro';
 
@@ -80,7 +81,7 @@ const isActive = (href: string) => {
       }
       <li class="mt-2 flex flex-wrap gap-3 px-3 pb-2">
         <Button href={mailto}>Let's talk</Button>
-        <Button href={site.resume} variant="secondary" download>Download resume</Button>
+        {hasResume && <Button href={site.resume} variant="secondary" download>Download resume</Button>}
       </li>
     </ul>
   </nav>

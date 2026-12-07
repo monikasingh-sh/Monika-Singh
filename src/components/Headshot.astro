@@ -3,16 +3,15 @@
  * Headshot with a graceful placeholder. Drop a photo at public/images/monika.jpg
  * (portrait, at least 800×1000) and it appears automatically.
  */
-import fs from 'node:fs';
-import path from 'node:path';
 import { site } from '../data/site';
+import { publicFileExists } from '../lib/assets';
 
 interface Props {
   class?: string;
 }
 
 const { class: className } = Astro.props;
-const hasPhoto = fs.existsSync(path.join(process.cwd(), 'public', site.headshot));
+const hasPhoto = publicFileExists(site.headshot);
 ---
 
 <div

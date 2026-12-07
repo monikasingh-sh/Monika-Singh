@@ -32,5 +32,6 @@ Portfolio site for Monika Singh (Senior Scrum Master / Agile PM). Astro 7, stati
 - **Layout helpers:** `container-page` for page width, `eyebrow` for small uppercase labels, `prose-body` for rendered Markdown.
 - **Motion:** add `data-reveal` for a fade/slide-in. It's disabled under `prefers-reduced-motion`, and content stays visible without JS.
 - **Accessibility:** one `h1` per page, no skipped heading levels, visible focus (global `:focus-visible`), `aria-current` on active nav, `sr-only` "(opens in a new tab)" on external links, metric groups use `<dl>` (MetricCard renders `dt`/`dd`, so wrap it in a `<dl>`).
+- **Optional files:** resume buttons render only if `public/Monika_Singh_Resume.pdf` exists (`hasResume` in `src/lib/assets.ts`); the headshot falls back to a monogram if `public/images/monika.jpg` is missing. Gate any new resume link with `hasResume`.
 - **Button:** `Button.astro` takes `variant` (`primary`/`secondary`/`ghost`) and `size`. To hide one responsively, wrap it in an element; don't pass `hidden` (it conflicts with `inline-flex`).
 - Target Lighthouse 95+ in all categories. Check after visual changes.

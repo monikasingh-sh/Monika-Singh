@@ -5,6 +5,7 @@ import TimelineItem from '../components/TimelineItem.astro';
 import ContactCTA from '../components/ContactCTA.astro';
 import Button from '../components/Button.astro';
 import { site } from '../data/site';
+import { hasResume } from '../lib/assets';
 import { getExperience } from '../lib/content';
 
 const jobs = await getExperience();
@@ -22,7 +23,7 @@ const jobs = await getExperience();
         title="From writing the code to leading the delivery"
         intro="7+ years across web development, Scrum and program leadership. Every role built on the one before it."
       />
-      <Button href={site.resume} variant="secondary" download>Download resume (PDF)</Button>
+      {hasResume && <Button href={site.resume} variant="secondary" download>Download resume (PDF)</Button>}
     </div>
 
     <div class="relative mt-16">
