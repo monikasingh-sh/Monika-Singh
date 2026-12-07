@@ -3,6 +3,7 @@
  * SEO head: title, description, canonical, Open Graph, Twitter and JSON-LD Person schema.
  */
 import { site } from '../data/site';
+import { publicFileExists } from '../lib/assets';
 
 interface Props {
   title?: string;
@@ -32,7 +33,7 @@ const personSchema = {
   jobTitle: 'Senior Scrum Master & Agile Project Manager',
   description: site.description,
   url: Astro.site?.toString(),
-  image: new URL(site.headshot, Astro.site).toString(),
+  ...(publicFileExists(site.headshot) && { image: new URL(site.headshot, Astro.site).toString() }),
   email: `mailto:${site.email}`,
   sameAs: [site.linkedin],
   address: {
